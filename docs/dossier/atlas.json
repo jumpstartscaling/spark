@@ -217,5 +217,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1111992615,
+    "repository": "jumpstartscaling/spark",
+    "revision": "22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6",
+    "tree": "8e819547ab8edb59abf0d84f8566823f0f641e7b",
+    "source": "https://github.com/jumpstartscaling/spark/tree/22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6",
+    "tracked_paths": 138,
+    "operations": [
+      {
+        "operation": "Wrap the default FastAPI application lifecycle",
+        "source": "https://github.com/jumpstartscaling/spark/blob/22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6/src/app/main.py#L18-L18",
+        "folder": "https://github.com/jumpstartscaling/spark/tree/22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6/src/app",
+        "line": 18
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse 22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only 22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6 | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read wrap the default fastapi application lifecycle",
+        "command": "git show 22d3be5f7ac2ee6ae6dc8221cae96db90b39d3c6:src/app/main.py | nl -ba | sed -n '16,20p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
